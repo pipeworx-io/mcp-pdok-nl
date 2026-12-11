@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-pdok-nl",
+  "version": "0.1.0",
+  "description": "PDOK (Dutch national geo-data platform) address and place lookup.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-pdok-nl": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "pdok-nl"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-pdok-nl.git"
+  },
+  "mcpName": "io.github.pipeworx-io/pdok-nl",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "pdok-nl",
+    "gatewaySlug": "pdok-nl",
+    "sourceHash": "v1-553b59af9ce5dbaa05a6d253aee665f611e6db3a0726d23302a7b5edab3c95d2",
+    "sourceCommit": "abe760c740667367ada0e70692a0690f8ef79304"
+  }
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "pdok_nl_search",
+    "description": "Geocode and search Netherlands addresses, streets, towns, municipalities, postcodes and parcels from the PDOK national geo-data platform (Kadaster / BAG register). Free-text query such as \"Dam 1 Amsterdam\" or \"1012JS 1\". Returns display name, type, postcode, municipality, province, and WGS84 lat/lon.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Free-text query, e.g. \"Dam 1 Amsterdam\", \"Utrecht\", \"1012NP 20\"."
+        },
+        "type": {
+          "type": "string",
+          "description": "Optional result type filter: adres, weg, woonplaats, gemeente, provincie, postcode, perceel, appartementsrecht, waterschapsgrens, wijk, buurt."
+        },
+        "rows": {
+          "type": "number",
+          "description": "Number of results (1-25, default 5)."
+        }
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "pdok_nl_lookup",
+    "description": "Fetch the full record for one PDOK Netherlands location id (an id returned by pdok_nl_search, e.g. \"adr-...\" or \"gem-...\"), including all address and administrative-area fields and coordinates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Location id from pdok_nl_search."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "pdok_nl_reverse",
+    "description": "Reverse geocode a WGS84 latitude/longitude inside the Netherlands to the nearest address, street, town or municipality, with distance in metres.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "Latitude (WGS84), e.g. 52.3731."
+        },
+        "lon": {
+          "type": "number",
+          "description": "Longitude (WGS84), e.g. 4.8922."
+        },
+        "type": {
+          "type": "string",
+          "description": "Optional result type filter: adres, weg, woonplaats, gemeente, provincie, postcode, perceel, appartementsrecht, waterschapsgrens, wijk, buurt. Default adres."
+        },
+        "rows": {
+          "type": "number",
+          "description": "Number of results (1-10, default 3)."
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ]
+    }
+  }
+]
